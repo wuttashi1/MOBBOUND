@@ -1,0 +1,25 @@
+plugins { id 'java' }
+version = '0.2.0'
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+def paperDir = file(findProperty('paperDir') ?: '.paper')
+def server = new File(paperDir, 'versions/26.2/paper-26.2.jar')
+dependencies {
+    compileOnly files(server), fileTree(dir: new File(paperDir,'libraries'), include:'**/*.jar')
+    testImplementation files(server), fileTree(dir: new File(paperDir,"libraries"), include:"**/*.jar")
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+compileJava.doFirst { if (!server.exists()) throw new GradleException('Run prepare.ps1 first') }
+jar { manifest { attributes 'paperweight-mappings-namespace':'mojang' } }
+tasks.register('verifyRules', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'mobbound.Checks'
+    enableAssertions = true
+}
+test { failOnNoDiscoveredTests = false }
+check.dependsOn verifyRules
+
+

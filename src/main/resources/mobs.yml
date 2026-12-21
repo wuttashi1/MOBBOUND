@@ -1,0 +1,7 @@
+# Множитель команды движения 0.05–1. Атрибуты не изменяются.
+ZOMBIE:
+  enabled: true
+  speed: 1.0
+# COW:
+#   enabled: false
+

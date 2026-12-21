@@ -1,0 +1,17 @@
+name: MOBBOUND
+version: '0.2.0'
+main: mobbound.MobBoundPlugin
+api-version: '26.2'
+commands:
+  mob:
+    description: Выбор и управление существом
+    permission: mobbound.use
+  mobadmin:
+    description: Управление MOBBOUND
+permissions:
+  mobbound.admin:
+    default: false
+  mobbound.use:
+    default: true
+
+

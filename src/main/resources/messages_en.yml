@@ -1,0 +1,16 @@
+# Session notices
+welcome: 'Spectator. Select a mob with /mob nearby.'
+restricted: 'Possession unavailable under current settings or conditions.'
+busy: 'The player or mob is already busy.'
+limit: 'Session or life limit reached.'
+range: 'Move within range and line of sight.'
+wait: 'Next possession in'
+ready: 'You may now possess a mob.'
+entered: 'Connected. /mob abilities · /mob leave'
+released: 'Control ended.'
+ejected: 'An administrator released your mob.'
+death: 'Your mob died.'
+combat: 'Cannot leave in combat or danger.'
+forced: 'AI priority'
+restore: 'Return cancelled. Contact an administrator.'
+

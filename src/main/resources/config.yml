@@ -1,0 +1,62 @@
+# MOBBOUND · Paper 26.2 build 135. Интервалы в секундах.
+game:
+  enabled: true
+  default-mode: NATURAL_POSSESSION
+  lives: 3
+administration:
+  op-has-access: true
+  permission: mobbound.admin
+  log-admin-actions: true
+roles:
+  default-op-role: HUMAN
+  default-player-role: MOB
+# Только существующие сущности. Приоритет NONE > blacklist > исключение > категория.
+possession:
+  mode: ALL
+  auto-eject-on-mode-change: true
+  auto-eject-on-none: true
+  whitelist-bypass-category: false
+  possession-radius: 48
+  prevent-switch-during-combat: true
+  combat-lock-seconds: 15
+  cooldown:
+    enabled: true
+    default-seconds: 300
+    notify-on-finish: true
+  neutral-mobs:
+    peaceful: true
+    hostile: false
+  bosses:
+    allowed: false
+blacklist: []
+whitelist: []
+# Фильтры прямого урона. Взрывы и среда обрабатываются игрой.
+relationships:
+  enabled: true
+  player-mob-vs-player-mob: true
+  player-mob-vs-natural-mob: true
+  natural-mob-vs-player-mob: true
+  player-mob-vs-human: true
+  allow-custom-relationship-overrides: false
+abilities:
+  enable-special-abilities: true
+interface:
+  admin-gui: true
+  show-cooldown: true
+  show-attack-denied-reason: true
+  actionbar: true
+  language: ru
+performance:
+  maximum-controlled-mobs: 50
+  debug-logging: false
+
+# Ограничения только для управляемых существ. Пара обычных животных не затрагивается.
+animals:
+  allow-breeding: true
+  allow-player-player-breeding: true
+  allow-player-natural-breeding: true
+  allow-taming: true
+  allow-riding: true
+  allow-milking: true
+  allow-shearing: true
+  allow-leashes: true

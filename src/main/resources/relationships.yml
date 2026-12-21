@@ -1,0 +1,6 @@
+# Требует relationships.allow-custom-relationship-overrides.
+# Строки в формате АТАКУЮЩИЙ -> ЦЕЛЬ -> allow или deny.
+# WOLF:
+#   SHEEP: deny
+# Не добавляет способностей мирным видам.
+{}
